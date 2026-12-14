@@ -43,6 +43,10 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
+# On Vercel (which sets VERCEL=1) the React app is served by Vercel's CDN and Django
+# only handles /api/*, so WhiteNoise has nothing to serve.
+if os.environ.get("VERCEL"):
+    MIDDLEWARE.remove("whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"

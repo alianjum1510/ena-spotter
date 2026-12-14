@@ -1,4 +1,4 @@
-# Everything runs in containers (see CLAUDE.md, rule 1). Dependencies live in named
+# Everything runs in containers. Dependencies live in named
 # volumes, so no node_modules/ or .venv/ ever appears on the host.
 services:
   backend:

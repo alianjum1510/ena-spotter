@@ -10,4 +10,6 @@ frontend/dist/
 .env.*
 !.env.example
 .DS_Store
-.claude/settings.local.json
+
+# Vercel CLI project link
+.vercel

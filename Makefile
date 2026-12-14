@@ -1,4 +1,4 @@
-# Every target runs inside Docker (CLAUDE.md, rule 1). Nothing executes on the host.
+# Every target runs inside Docker. Nothing executes on the host.
 DC = docker compose
 FE = $(DC) run --rm --no-deps frontend sh -c
 BE = $(DC) run --rm --no-deps backend

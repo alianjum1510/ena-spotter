@@ -1,0 +1,14 @@
+# Upload only what the Vercel build needs; everything else (local secrets such as .env,
+# docs, tooling) stays on this machine.
+/*
+!/api
+!/backend
+!/frontend
+!/vercel.json
+!/requirements.txt
+
+frontend/node_modules
+frontend/dist
+backend/staticfiles
+backend/static_frontend
+**/__pycache__

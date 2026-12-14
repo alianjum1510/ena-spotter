@@ -1,0 +1,7 @@
+# Python dependencies for the Vercel function (api/index.py). Vercel installs from the
+# repo root. Keep in sync with backend/requirements.txt (gunicorn is not needed here).
+Django==5.1.4
+djangorestframework==3.15.2
+requests==2.32.3
+whitenoise==6.8.2
+django-cors-headers==4.6.0

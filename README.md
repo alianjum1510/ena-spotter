@@ -157,9 +157,15 @@ All settings come from environment variables, documented with defaults in
 
 ## Deploying
 
-`render.yaml` deploys the root `Dockerfile` as one web service on Render's free plan:
-Django + gunicorn serving the API and the built React app through WhiteNoise.
-New → Blueprint → select the repo. Health check: `/api/health`.
+**Vercel (live demo).** `vercel.json` builds the React app as static files and runs the
+Django API as a Python serverless function (`api/index.py`), with `/api/*` rewritten to it.
+Both live on one domain, so no CORS setup is needed. Set `DJANGO_SECRET_KEY` (a random
+secret) and `DJANGO_DEBUG=0` in the project's Environment Variables. Trade-off: the
+in-memory caches only live as long as a function instance, so cold starts fetch weather again.
+
+**Docker (any container host).** The root `Dockerfile` builds one image: Django + gunicorn
+serving the API and the built React app through WhiteNoise. `render.yaml` deploys it on
+Render (New → Blueprint). Health check: `/api/health`.
 
 ## Authorship
 
