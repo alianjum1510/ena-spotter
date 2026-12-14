@@ -1,0 +1,12 @@
+**/node_modules
+**/.venv
+**/__pycache__
+backend/static_frontend
+backend/staticfiles
+frontend/dist
+.git
+# Secrets never enter an image; they are injected at runtime.
+.env
+.env.*
+**/.env
+*.pdf

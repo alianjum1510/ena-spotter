@@ -1,0 +1,228 @@
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #2563eb;
+  --radius: 10px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+h1, h2, h3 { margin: 0; }
+
+.app { display: grid; grid-template-columns: 430px 1fr; height: 100%; }
+
+/* ---------------------------------------------------------------- sidebar */
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 18px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sidebar header h1 { font-size: 18px; }
+.sidebar header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+.trip-form { display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; position: relative; flex: 1; }
+.field > span { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.field input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+  background: #fff;
+  min-width: 0;
+}
+.field input:focus { outline: 2px solid #bfdbfe; border-color: var(--accent); }
+.row { display: flex; gap: 10px; }
+.presets { display: flex; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.chip.on { background: #eff6ff; border-color: var(--accent); color: var(--accent); }
+.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px; font-weight: 600; }
+.primary:hover:not(:disabled) { background: #1d4ed8; }
+.hint { margin: 0; color: var(--muted); font-size: 12px; }
+
+.suggestions {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+  margin: 4px 0 0; padding: 4px; list-style: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.suggestions li { padding: 7px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.suggestions li.active, .suggestions li:hover { background: #eff6ff; }
+.place .spinner.small { position: absolute; right: 10px; top: 32px; }
+
+.error, .warning { border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.empty { color: var(--muted); }
+
+.results { display: flex; flex-direction: column; gap: 10px; }
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.results-head h2 { font-size: 15px; }
+.results h3 { font-size: 13px; margin-top: 4px; }
+.results h3 small { color: var(--muted); font-weight: 400; }
+
+/* Risk-coloured surfaces: --risk is set inline to the level colour (same as the heatmap). */
+.recommendation {
+  --risk: #16a34a;
+  display: flex; flex-direction: column; gap: 2px;
+  background: color-mix(in srgb, var(--risk) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--risk) 35%, white);
+  border-left: 5px solid var(--risk);
+  border-radius: 8px; padding: 9px 11px; font-size: 13px;
+}
+.recommendation b { color: color-mix(in srgb, var(--risk) 70%, black); }
+
+.national-summary {
+  display: flex; flex-direction: column; gap: 6px; color: var(--ink);
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px;
+}
+.ns-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+.ns-head small { color: var(--muted); }
+.ns-line { margin: 0; font-size: 12px; color: #334155; }
+.riskbar.tall { height: 12px; }
+
+.segmented { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 2px; }
+.segmented button { border: 0; background: transparent; padding: 4px 9px; border-radius: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.segmented button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); font-weight: 600; }
+
+.route-cards { display: flex; flex-direction: column; gap: 8px; }
+.route-card {
+  --risk: #16a34a;
+  text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  border-left: 5px solid var(--risk);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.route-card:hover { border-color: #cbd5e1; }
+.route-card.selected { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.card-head { display: flex; align-items: center; gap: 8px; }
+.card-head strong { flex: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.route-badge {
+  width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 12px; flex: none;
+}
+.tag { font-style: normal; font-size: 11px; font-weight: 700; color: #166534; background: #dcfce7; padding: 2px 7px; border-radius: 999px; }
+.rank { font-style: normal; color: var(--muted); font-size: 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.stats.small { font-size: 12px; color: var(--muted); }
+.danger { color: #7e22ce; font-weight: 700; }
+.states-crossed { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: #475569; }
+
+.riskbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #f1f5f9; }
+.riskbar span { height: 100%; }
+
+.pill { display: inline-block; color: #fff; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+
+.cp-table-wrap { border: 1px solid var(--line); border-radius: var(--radius); max-height: 340px; overflow: auto; }
+.cp-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cp-table th { position: sticky; top: 0; background: #f8fafc; text-align: left; padding: 6px 8px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.cp-table td { padding: 5px 8px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+.cp-table td small { color: var(--muted); }
+.cp-table tr { cursor: pointer; }
+.cp-table tbody tr:hover { background: #f8fafc; }
+.cp-table tr.focused { background: #eff6ff; }
+
+/* ---------------------------------------------------------------- map */
+.main { position: relative; min-width: 0; }
+.map-wrap, .map { position: absolute; inset: 0; }
+.heat-tooltip {
+  position: absolute; top: 0; left: 0; display: none; pointer-events: none; z-index: 2;
+  background: rgba(15, 23, 42, 0.92); color: #fff; font-size: 12px; padding: 8px 10px; border-radius: 8px;
+  min-width: 170px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); will-change: transform;
+}
+.tt-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 6px; }
+.tt-head span { font-weight: 400; color: #cbd5e1; }
+.tt-risk { display: inline-block; font-weight: 700; font-size: 11px; padding: 1px 8px; border-radius: 999px; margin-bottom: 6px; }
+.tt-grid { display: grid; grid-template-columns: auto auto; gap: 2px 12px; }
+.tt-grid span { color: #cbd5e1; }
+.tt-grid b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.route-label {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff;
+  background: #475569; color: #fff; font-weight: 800; font-size: 12px; padding: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.route-label.on { background: var(--ink); transform: scale(1.15); }
+.route-label.best::after { content: "★"; position: absolute; top: -9px; right: -7px; color: #16a34a; font-size: 13px; text-shadow: 0 0 2px #fff; }
+
+/* Trucks ride on top of every other marker and never block clicks on the map. */
+/* The marker is centred on the truck's position; only the rig rotates, the label stays upright. */
+.truck {
+  --risk: #94a3b8;
+  width: 44px; height: 16px; position: relative;
+  pointer-events: none; z-index: 3; opacity: 0.85;
+}
+.truck .rig {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible;
+  transform-origin: 50% 50%; will-change: transform;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+}
+.truck .rig rect[style] { transition: fill 0.6s ease; } /* cab colour fades between risk levels */
+.truck b {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  font-size: 11px; line-height: 1.5; white-space: nowrap;
+  background: #475569; color: #fff; border-radius: 6px; padding: 0 6px;
+  border-bottom: 3px solid var(--risk); transition: border-color 0.6s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.truck.on { width: 60px; height: 22px; opacity: 1; z-index: 4; }
+.truck.on b { background: var(--ink); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .truck .rig rect[style], .truck b { transition: none; } }
+
+.heat-controls {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2;
+  background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+  max-width: 980px; margin: 0 auto;
+}
+.heat-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.heat-row input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.icon { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 12px; flex: none; }
+.heat-time { display: flex; flex-direction: column; min-width: 150px; line-height: 1.25; }
+.heat-time b { font-size: 15px; }
+.heat-time span { font-size: 12px; }
+.heat-time small { color: var(--muted); font-size: 11px; }
+.toggle { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+.legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); margin-left: auto; flex-wrap: wrap; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.loading {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
+  display: flex; gap: 10px; align-items: center; font-size: 13px;
+}
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; display: inline-block; }
+.spinner.small { border-color: #cbd5e1; border-top-color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* popup */
+.maplibregl-popup-content { border-radius: 10px; padding: 10px 12px; font-size: 12px; }
+.pop-head { display: flex; gap: 6px; align-items: center; margin-right: 14px; }
+.pop-eta { color: var(--muted); margin: 4px 0 6px; }
+.pop-table td { padding: 1px 6px 1px 0; }
+.pop-table td i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+.pop-why, .pop-rule { margin: 6px 0 0; }
+.pop-rule { color: #7e22ce; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 70vh; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  .main { min-height: 70vh; }
+  .legend { margin-left: 0; }
+}
